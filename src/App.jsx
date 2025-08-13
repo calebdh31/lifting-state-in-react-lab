@@ -4,13 +4,13 @@ import IngredientList from './components/IngredientList/IngredientList';
 import BurgerStack from './components/BurgerStack/BurgerStack';
 import './App.css';
 
-const App = () => {
+function App() {
   const [stack, setStack] = useState([])
 
-  const addToBurger = (ingredient) => {
-    setStack([...stack, ingredient])
+  const addToBurger = (ingredients) => {
+    setStack([...stack, ingredients])
   }
-  const removeFromBurger =  (ingredient) => {
+  const removeFromBurger =  (indexToRemove) => {
     setStack(stack.filter((_, i) => i !== indexToRemove))
   }
   const availableIngredients = [
@@ -34,8 +34,8 @@ const App = () => {
     <main>
       <h1>Burger Stacker</h1>
       <section>
-      <IngredientList ingredient={availableIngredients} onAdd={addToBurger}/>
-      <BurgerStack stack={stack} onRemove={removeFromBurger}/>
+      <IngredientList ingredients={availableIngredients} onAdd={addToBurger}/>
+      <BurgerStack ingredients={stack} onRemove={removeFromBurger}/>
       </section>
     </main>
   );

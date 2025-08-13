@@ -1,6 +1,14 @@
-const IngredientList = ({ ingredient, onAdd }) => {
+const IngredientList = ({ ingredients, onAdd }) => {
   return <ul>
-   {ingredient.map(ingredient.stack)}
+   {ingredients.map((ingredients, index) => (
+    <li
+      key={index}
+      style={{ backgroundColor: ingredients.color}}
+      >
+        {ingredients.name}
+        <button onClick={() => onAdd(ingredients)}>+</button>
+    </li>
+   ))}
   </ul>;
 };
 
